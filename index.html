@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Steam Community :: svalked</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #1b2838 radial-gradient(circle at 50% 0%, #2a475e 0%, #1b2838 55%, #171a21 100%) no-repeat;
+      color: #c6d4df;
+      font-family: "Motiva Sans", Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    a { color: #ffffff; text-decoration: none; }
+    a:hover { color: #66c0f4; }
+    .global_header {
+      background: #171a21;
+      border-bottom: 1px solid #000;
+      height: 104px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .header_content {
+      width: 940px;
+      max-width: 95%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .steam_logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #c5c3c0;
+      text-transform: uppercase;
+    }
+    .steam_logo_icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2a475e, #66c0f4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #171a21;
+      font-weight: 900;
+      font-size: 18px;
+    }
+    .nav_links {
+      display: flex;
+      gap: 20px;
+      text-transform: uppercase;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .nav_links a { color: #b8b6b4; }
+    .nav_links a.active {
+      color: #66c0f4;
+      border-bottom: 2px solid #66c0f4;
+      padding-bottom: 2px;
+    }
+    .profile_page {
+      width: 940px;
+      max-width: 95%;
+      margin: 0 auto 40px auto;
+      background: rgba(23, 26, 33, 0.85);
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.75);
+      padding-bottom: 24px;
+    }
+    .profile_header {
+      background: linear-gradient(90deg, rgba(42, 71, 94, 0.55) 0%, rgba(23, 26, 33, 0.9) 100%);
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      border-bottom: 1px solid rgba(102, 192, 244, 0.15);
+    }
+    .profile_left_head { display: flex; gap: 20px; align-items: center; }
+    .avatar_frame {
+      width: 164px;
+      height: 164px;
+      padding: 2px;
+      background: linear-gradient(180deg, #53a4c4 0%, #458097 50%, #315a6b 100%);
+      box-shadow: 0 0 12px rgba(83, 164, 196, 0.45);
+      flex-shrink: 0;
+    }
+    .avatar_frame img { width: 100%; height: 100%; display: block; object-fit: cover; background: #0e141b; }
+    .persona_info h1 { font-size: 24px; font-weight: 400; color: #ffffff; margin-bottom: 4px; }
+    .persona_realname { color: #898989; font-size: 13px; margin-bottom: 12px; }
+    .persona_bio { color: #c6d4df; max-width: 440px; line-height: 1.45; }
+    .profile_right_head { width: 268px; flex-shrink: 0; }
+    .level_row { display: flex; align-items: center; gap: 10px; font-size: 16px; color: #ffffff; margin-bottom: 12px; }
+    .level_circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #d95b43;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+    .featured_badge {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .badge_icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #b7410e, #6e260e);
+      border: 1px solid #e06d3b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #fff;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .badge_text .title { color: #ffffff; font-size: 13px; }
+    .badge_text .xp { color: #8f98a0; font-size: 11px; }
+    .header_actions { display: flex; gap: 8px; }
+    .btn_steam {
+      background: linear-gradient(to bottom, #2a475e 5%, #1b2838 95%);
+      border: 1px solid #3c6586;
+      color: #66c0f4;
+      padding: 6px 12px;
+      border-radius: 2px;
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-block;
+      text-align: center;
+      flex: 1;
+    }
+    .btn_steam:hover { background: linear-gradient(to bottom, #66c0f4 5%, #2a475e 95%); color: #ffffff; }
+    .profile_body { display: flex; gap: 20px; padding: 20px 24px 0 24px; }
+    .left_col { flex: 1; min-width: 0; }
+    .right_col { width: 268px; flex-shrink: 0; }
+    .showcase_box {
+      background: rgba(0, 0, 0, 0.35);
+      border-top: 1px solid rgba(102, 192, 244, 0.25);
+      margin-bottom: 20px;
+    }
+    .showcase_header {
+      background: linear-gradient(90deg, rgba(42, 71, 94, 0.6) 0%, rgba(23, 26, 33, 0.4) 100%);
+      padding: 8px 12px;
+      color: #ffffff;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .showcase_header .sub { font-size: 11px; color: #8f98a0; }
+    .showcase_content { padding: 14px; }
+    .pinned_grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .project_card {
+      background: #101822;
+      border: 1px solid #2a475e;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .project_card:hover { border-color: #66c0f4; transform: translateY(-2px); }
+    .project_banner {
+      height: 86px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid #2a475e;
+    }
+    .banner_ferric { background: linear-gradient(135deg, #1d4d2b 0%, #102a1a 100%); }
+    .banner_goldrust { background: linear-gradient(135deg, #6e3512 0%, #241309 100%); }
+    .banner_niri { background: linear-gradient(135deg, #1b3b5a 0%, #0d1c2b 100%); }
+    .lang_tag {
+      align-self: flex-end;
+      background: rgba(0, 0, 0, 0.65);
+      color: #dea584;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 2px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .project_title { font-size: 16px; font-weight: 700; color: #ffffff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); }
+    .project_info { padding: 10px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; }
+    .project_desc { font-size: 12px; color: #acb2b8; margin-bottom: 12px; line-height: 1.4; }
+    .project_links { display: flex; gap: 6px; margin-top: auto; }
+    .proj_btn {
+      flex: 1;
+      text-align: center;
+      font-size: 11px;
+      padding: 5px 6px;
+      border-radius: 2px;
+      background: #2a475e;
+      color: #66c0f4;
+      border: 1px solid transparent;
+    }
+    .proj_btn:hover { background: #66c0f4; color: #171a21; }
+    .proj_btn.repo { background: #171a21; color: #8f98a0; border-color: #2a475e; }
+    .proj_btn.repo:hover { color: #ffffff; border-color: #66c0f4; }
+    .activity_item {
+      background: rgba(0, 0, 0, 0.25);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-left: 3px solid #66c0f4;
+    }
+    .activity_item:last-child { margin-bottom: 0; }
+    .act_name { color: #ffffff; font-size: 13px; }
+    .act_meta { color: #8f98a0; font-size: 11px; text-align: right; }
+    .status_box {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 14px;
+      margin-bottom: 16px;
+      border-left: 3px solid #57cbde;
+    }
+    .status_online { color: #57cbde; font-size: 18px; font-weight: 400; }
+    .status_game { color: #90ba3c; font-size: 12px; margin-top: 2px; }
+    .sidebar_block { background: rgba(0, 0, 0, 0.25); padding: 12px; margin-bottom: 14px; }
+    .sidebar_title {
+      color: #8f98a0;
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .sidebar_title span { color: #ffffff; font-size: 14px; }
+    .spec_list { list-style: none; font-size: 12px; }
+    .spec_list li {
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      justify-content: space-between;
+    }
+    .spec_list li:last-child { border-bottom: none; }
+    .spec_key { color: #8f98a0; }
+    .spec_val { color: #c6d4df; font-family: Consolas, monospace; }
+    .footer { text-align: center; color: #8f98a0; font-size: 11px; padding: 20px; }
+    @media (max-width: 780px) {
+      .profile_header, .profile_body { flex-direction: column; }
+      .profile_right_head, .right_col { width: 100%; }
+      .pinned_grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="global_header">
+    <div class="header_content">
+      <div class="steam_logo">
+        <div class="steam_logo_icon">S</div>
+        <span>STEAM</span>
+      </div>
+      <nav class="nav_links">
+        <a href="https://github.com/svalked-dev?tab=repositories" target="_blank">Repositories</a>
+        <a href="https://github.com/svalked-dev" class="active">svalked</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="profile_page">
+    <div class="profile_header">
+      <div class="profile_left_head">
+        <div class="avatar_frame">
+          <img src="https://avatars.githubusercontent.com/u/296947470?v=4" alt="svalked avatar" />
+        </div>
+        <div class="persona_info">
+          <h1>svalked</h1>
+          <div class="persona_realname">svalked-dev · Arch Linux / Debian Linux</div>
+          <p class="persona_bio">
+            hi, im svalked -- 13yo rust enjoyer &amp; vibecoder.<br />
+            rewriting game engines, network protocols &amp; wayland tools in Rust from scratch.
+          </p>
+        </div>
+      </div>
+
+      <div class="profile_right_head">
+        <div class="level_row">
+          <span>Level</span>
+          <div class="level_circle">13</div>
+        </div>
+        <div class="featured_badge">
+          <div class="badge_icon">RS</div>
+          <div class="badge_text">
+            <div class="title">Rustacean</div>
+            <div class="xp">1,337 XP · Zero-cost abstractions</div>
+          </div>
+        </div>
+        <div class="header_actions">
+          <a class="btn_steam" href="https://github.com/svalked-dev" target="_blank">GitHub Profile</a>
+          <a class="btn_steam" href="https://github.com/svalked-dev?tab=repositories" target="_blank">Repos (9)</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile_body">
+      <div class="left_col">
+        <div class="showcase_box">
+          <div class="showcase_header">
+            <span>Pinned Projects Showcase</span>
+            <span class="sub">3 Featured Repositories</span>
+          </div>
+          <div class="showcase_content">
+            <div class="pinned_grid">
+              <div class="project_card">
+                <div class="project_banner banner_ferric">
+                  <span class="lang_tag">Rust</span>
+                  <div class="project_title">ferric</div>
+                </div>
+                <div class="project_info">
+                  <div class="project_desc">Custom Minecraft 1.12.2 server and client core built natively in Rust.</div>
+                  <div class="project_links">
+                    <a class="proj_btn" href="./ferric/">Open Site</a>
+                    <a class="proj_btn repo" href="https://github.com/svalked-dev/ferric" target="_blank">Repo</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project_card">
+                <div class="project_banner banner_goldrust">
+                  <span class="lang_tag">Rust</span>
+                  <div class="project_title">goldrustsrc</div>
+                </div>
+                <div class="project_info">
+                  <div class="project_desc">Native Rust reimplementation of the classic GoldSrc engine and server stack.</div>
+                  <div class="project_links">
+                    <a class="proj_btn" href="./goldrustsrc/">Open Site</a>
+                    <a class="proj_btn repo" href="https://github.com/svalked-dev/goldrustsrc" target="_blank">Repo</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project_card">
+                <div class="project_banner banner_niri">
+                  <span class="lang_tag">Rust</span>
+                  <div class="project_title">niri-snow</div>
+                </div>
+                <div class="project_info">
+                  <div class="project_desc">Low-overhead animated wallpaper daemon tailored for the Niri compositor.</div>
+                  <div class="project_links">
+                    <a class="proj_btn" href="./niri-snow/">Open Site</a>
+                    <a class="proj_btn repo" href="https://github.com/svalked-dev/niri-snow" target="_blank">Repo</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase_box">
+          <div class="showcase_header">
+            <span>Recent Activity</span>
+            <span class="sub">cargo build --release</span>
+          </div>
+          <div class="showcase_content">
+            <div class="activity_item">
+              <div>
+                <div class="act_name">ferric</div>
+                <div class="act_meta" style="text-align:left;">Protocol &amp; World Simulation</div>
+              </div>
+              <div class="act_meta">Active · Rust</div>
+            </div>
+            <div class="activity_item">
+              <div>
+                <div class="act_name">goldrustsrc</div>
+                <div class="act_meta" style="text-align:left;">Engine &amp; Networking Layer</div>
+              </div>
+              <div class="act_meta">Active · Rust</div>
+            </div>
+            <div class="activity_item">
+              <div>
+                <div class="act_name">niri-snow</div>
+                <div class="act_meta" style="text-align:left;">Wayland Layer-Shell Renderer</div>
+              </div>
+              <div class="act_meta">~13 MB RAM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right_col">
+        <div class="status_box">
+          <div class="status_online">In-Game</div>
+          <div class="status_game">neovim · Cargo.toml</div>
+        </div>
+
+        <div class="sidebar_block">
+          <div class="sidebar_title">System Rig</div>
+          <ul class="spec_list">
+            <li><span class="spec_key">OS</span><span class="spec_val">Arch / Debian</span></li>
+            <li><span class="spec_key">WM</span><span class="spec_val">niri / xiri</span></li>
+            <li><span class="spec_key">CPU</span><span class="spec_val">Ryzen 5 5500</span></li>
+            <li><span class="spec_key">GPU</span><span class="spec_val">Radeon RX 6600</span></li>
+            <li><span class="spec_key">Lang</span><span class="spec_val">Rust</span></li>
+          </ul>
+        </div>
+
+        <div class="sidebar_block">
+          <div class="sidebar_title">Repositories <span>9</span></div>
+          <div class="sidebar_title">Stars <span>1</span></div>
+          <div class="sidebar_title" style="margin-bottom:0;">Followers <span>1</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Powered by GitHub Pages · Styled after Steam Community 2018
+    </div>
+  </div>
+</body>
+</html>
