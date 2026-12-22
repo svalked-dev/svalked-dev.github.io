@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>goldrustsrc — Native GoldSrc Engine in Rust</title>
+  <style>
+    :root {
+      --bg: #1e221b;
+      --panel: #2b3026;
+      --panel-dark: #171a14;
+      --border-light: #5a6350;
+      --border-dark: #10120e;
+      --amber: #ffb000;
+      --amber-dim: #c48800;
+      --green: #7ab85c;
+      --text: #d8ded2;
+      --muted: #8c9682;
+      --rust: #dea584;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 50% 0%, #2d3427 0%, #161913 75%),
+        repeating-linear-gradient(0deg, rgba(0,0,0,0.15) 0px, rgba(0,0,0,0.15) 2px, transparent 2px, transparent 4px);
+      color: var(--text);
+      font-family: "Trebuchet MS", Tahoma, Verdana, sans-serif;
+      font-size: 13px;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+
+    .vgui-win {
+      background: var(--panel);
+      border-top: 2px solid var(--border-light);
+      border-left: 2px solid var(--border-light);
+      border-right: 2px solid var(--border-dark);
+      border-bottom: 2px solid var(--border-dark);
+      margin-bottom: 18px;
+      padding: 16px 18px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+    }
+
+    .vgui-inset {
+      background: var(--panel-dark);
+      border-top: 2px solid var(--border-dark);
+      border-left: 2px solid var(--border-dark);
+      border-right: 2px solid var(--border-light);
+      border-bottom: 2px solid var(--border-light);
+      padding: 12px 14px;
+    }
+
+    .vgui-btn {
+      display: inline-block;
+      background: #363d2f;
+      color: var(--amber);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 12px;
+      padding: 7px 14px;
+      border-top: 2px solid var(--border-light);
+      border-left: 2px solid var(--border-light);
+      border-right: 2px solid var(--border-dark);
+      border-bottom: 2px solid var(--border-dark);
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .vgui-btn:hover {
+      background: #434c3b;
+      color: #ffd059;
+    }
+
+    .vgui-btn:active {
+      border-top: 2px solid var(--border-dark);
+      border-left: 2px solid var(--border-dark);
+      border-right: 2px solid var(--border-light);
+      border-bottom: 2px solid var(--border-light);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .sys-tag {
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hero-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .lambda-badge {
+      width: 42px;
+      height: 42px;
+      background: var(--amber);
+      color: #141711;
+      font-weight: 900;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 3px;
+      box-shadow: 0 0 12px rgba(255, 176, 0, 0.35);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: 30px;
+      color: var(--amber);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-shadow: 2px 2px 0 #000000;
+    }
+
+    .hero p {
+      color: #c5ccb9;
+      font-size: 14px;
+      margin-bottom: 18px;
+      max-width: 650px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .metric-card {
+      text-align: center;
+    }
+
+    .metric-val {
+      font-family: Consolas, monospace;
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--amber);
+      margin-bottom: 4px;
+    }
+
+    .metric-val.green { color: var(--green); }
+    .metric-val.rust { color: var(--rust); }
+
+    .metric-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .win-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #3f4737;
+    }
+
+    .win-title {
+      color: var(--amber);
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+
+    .win-meta {
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .feat-row {
+      font-size: 12px;
+      padding: 6px 8px;
+      background: rgba(0, 0, 0, 0.25);
+      border-left: 2px solid var(--amber-dim);
+    }
+
+    .feat-row b {
+      color: var(--amber);
+    }
+
+    .console-box {
+      position: relative;
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      color: #a8d490;
+      overflow-x: auto;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #2b3026;
+      color: var(--amber);
+      border: 1px solid var(--border-light);
+      padding: 2px 8px;
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: var(--amber);
+      color: #141711;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 26px;
+    }
+
+    @media (max-width: 660px) {
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a class="vgui-btn" href="../">&larr; Back to Profile</a>
+      <span class="sys-tag">GoldSrc · 128-Tick · Linux / ARM</span>
+    </div>
+
+    <div class="vgui-win hero">
+      <div class="hero-title">
+        <div class="lambda-badge">&lambda;</div>
+        <h1>goldrustsrc</h1>
+      </div>
+      <p>
+        Native GoldSrc game engine &amp; dedicated server rewritten from scratch in Rust. Engineered for extreme efficiency: ~4.7 KiB RAM per server instance and ~1.97M ticks/sec throughput.
+      </p>
+      <div class="actions">
+        <a class="vgui-btn" id="repo-btn" href="#" target="_blank">GitHub Repository</a>
+        <a class="vgui-btn" id="releases-btn" href="#" target="_blank">Source &amp; Builds</a>
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="vgui-win metric-card">
+        <div class="metric-val green">~4.7 KiB</div>
+        <div class="metric-lbl">RAM / Instance</div>
+      </div>
+      <div class="vgui-win metric-card">
+        <div class="metric-val">1.97M/s</div>
+        <div class="metric-lbl">Tick Throughput</div>
+      </div>
+      <div class="vgui-win metric-card">
+        <div class="metric-val rust">128 Hz</div>
+        <div class="metric-lbl">50+ Servers Load</div>
+      </div>
+      <div class="vgui-win metric-card">
+        <div class="metric-val green">0 C++</div>
+        <div class="metric-lbl">Pure Safe Rust</div>
+      </div>
+    </div>
+
+    <div class="vgui-win">
+      <div class="win-header">
+        <span class="win-title">Engine Architecture</span>
+        <span class="win-meta">17k+ LOC ported</span>
+      </div>
+      <div class="grid-2">
+        <div class="feat-row"><b>BSP Parser:</b> Map geometry, visleafs &amp; collision hull tracing</div>
+        <div class="feat-row"><b>Entity System:</b> Fast classname, model &amp; velocity simulation</div>
+        <div class="feat-row"><b>Netcode:</b> UDP packet framing &amp; delta state compression</div>
+        <div class="feat-row"><b>Low-End Ready:</b> Runs 50+ instances on weak x86 &amp; ARM</div>
+      </div>
+    </div>
+
+    <div class="vgui-win">
+      <div class="win-header">
+        <span class="win-title">Console :: Build &amp; Launch</span>
+        <span class="win-meta">cargo build --release</span>
+      </div>
+      <div class="vgui-inset console-box">
+        <button class="copy-btn" onclick="copyConsole(this)">Copy</button>
+<pre id="clone-cmd">git clone https://github.com
+cd goldrustsrc
+cargo build --release
+./target/release/goldrustsrc --port 27015 --tickrate 128 +map de_dust2</pre>
+      </div>
+    </div>
+
+    <div class="footer">
+      goldrustsrc by svalked-dev · VGUI Classic Theme
+    </div>
+  </div>
+
+  <script>
+    const repoUrl = 'https://github.com' + 'svalked-dev/goldrustsrc';
+    document.getElementById('repo-btn').href = repoUrl;
+    document.getElementById('releases-btn').href = repoUrl + '/tree/main';
+    document.getElementById('clone-cmd').textContent =
+      'git clone ' + repoUrl + '.git\n' +
+      'cd goldrustsrc\n' +
+      'cargo build --release\n' +
+      './target/release/goldrustsrc --port 27015 --tickrate 128 +map de_dust2';
+
+    function copyConsole(btn) {
+      navigator.clipboard.writeText(document.getElementById('clone-cmd').textContent);
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy', 1200);
+    }
+  </script>
+</body>
+</html>
